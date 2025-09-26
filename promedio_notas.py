@@ -1,4 +1,3 @@
-
 empleados = []
 
 def calcular_promedio(notas):
@@ -14,22 +13,20 @@ def clasificar(promedio):
     else:
         return "Aceptable"
 
-def resgistrar_empelado(nombre, notas= None ):
-    if notas is None :
-        notas=[]
-        promedio= calcular_promedio(notas)
-        desempeno = clasificar(promedio)
-        empleado = {
-            "ide": len(empleados)+1,
-            "nombre": nombre,
-            "notas": notas,
-            "promedio": promedio,
-            "desempeno": desempeno
-        }
-
+def registrar_empleado(nombre, notas=None):
+    if notas is None:
+        notas = []
+    promedio = calcular_promedio(notas)
+    desempeno = clasificar(promedio)
+    empleado = {
+        "id": len(empleados) + 1,
+        "nombre": nombre,
+        "notas": notas,
+        "promedio": promedio,
+        "desempeno": desempeno
+    }
     empleados.append(empleado)
-    return "empleado"
-
+    return empleado
 
 while True:
     print(
@@ -40,7 +37,7 @@ while True:
 """)
     print("1. Registrar empleado")
     print("2. Registrar desempeño semanal")
-    print("3. Generar reporte de desempeno")
+    print("3. Generar reporte de desempeño")
     print("4. Salir")
     print("5. Generar reporte final")
 
@@ -48,8 +45,8 @@ while True:
 
     if opcion == "1":
         nombre = input("Nombre del empleado: ")
-        empleado = resgistrar_empelado(nombre)
-        print(f'Empleado "{empleado['nombre']} "registrar con id {empleado["id"]}')
+        empleado = registrar_empleado(nombre)
+        print(f'Empleado "{empleado["nombre"]}" registrado con id {empleado["id"]}')
 
     elif opcion == "2":
         id_empleado = int(input("ID del empleado: "))
@@ -68,35 +65,27 @@ while True:
             print("Empleado no encontrado.")
 
     elif opcion == "3":
-        print("\nreporte de desempeño")
+        print("\n===== REPORTE DE DESEMPEÑO =====")
         if not empleados:
             print("No hay empleados registrados.")
         else:
             for empleado in empleados:
-             print(f"{empleado['id']}, {empleado['nombre']}, promedio:{empleado['promedio']:.2f}")
+                print(f"{empleado['id']}, {empleado['nombre']}, promedio: {empleado['promedio']:.2f}")
 
-    
     elif opcion == "4":
         print("Saliendo del sistema de Recursos Humanos...")
         break
 
     elif opcion == "5":
-        print (input("reporte final: "))
-        if not empleados :
-            print("no hay empleados registrados")
-
+        print("\n===== REPORTE FINAL =====")
+        if not empleados:
+            print("No hay empleados registrados")
         else:
             for empleado in empleados:
                 promedio = calcular_promedio(empleado['notas'])
                 estado = clasificar(promedio)
-                print(f"Empleado : {empleado['nombre']}, promedio: {empleado:[.2f]}, estado: {estado}")
-
-
+                print(f"Empleado: {empleado['nombre']}, promedio: {promedio:.2f}, estado: {estado}")
 
     else:
-        
         print("Opción inválida, intenta nuevamente.")
-
-
-
 
